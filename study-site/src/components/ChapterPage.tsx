@@ -29,41 +29,31 @@ export default function ChapterPage({ chapter }: ChapterPageProps) {
   }, [chapter.file, chapter.id]);
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8">
-      <div className="mb-8">
-        <div className="flex items-center gap-3 mb-2">
-          <span className="text-sm font-mono text-purple-400 bg-purple-400/10 px-2 py-0.5 rounded">
-            第 {chapter.id} 章 Chapter {chapter.id}
-          </span>
-          <h1 className="text-4xl font-bold text-white">{chapter.title}</h1>
-        </div>
-        <p className="text-gray-400 text-lg">{chapter.subtitle}</p>
-      </div>
+    <>
+      <h1>{chapter.title}</h1>
+      <dl className="brief">
+        <dt>第 {chapter.id} 章 Chapter {chapter.id}</dt>
+        <dd>{chapter.subtitle}</dd>
+      </dl>
 
-      {loading && (
-        <div className="flex items-center justify-center py-20">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-400" />
-          <span className="ml-3 text-gray-400">正在加载内容... Loading content...</span>
-        </div>
-      )}
-
+      {loading && <p aria-busy="true" role="status">正在加载内容... Loading content...</p>}
       {error && (
-        <div className="bg-yellow-900/30 border border-yellow-700/50 rounded-lg p-6 text-yellow-200">
-          <p className="font-semibold mb-2">⏳ 正在同步内容 Content Syncing</p>
+        <aside role="alert">
+          <p><b>⏳ 正在同步内容 Content Syncing</b></p>
           <p>{error}</p>
-        </div>
+          <button className="cta" onClick={() => window.location.reload()}>重新加载</button>
+        </aside>
       )}
 
       {!loading && !error && (
-        <MarkdownRenderer content={content} />
+        <>
+          <MarkdownRenderer content={content} chapter />
+          <div className="sources">
+            <p>📖 内容源自课程讲义、学术经典论文与标准深度学习参考资料。 Sourced from course lecture slides and academic references.</p>
+            <p>🟢 来自资料 · 🟡 AI补充 · ⚠️ AI生成答案</p>
+          </div>
+        </>
       )}
-
-      {!loading && !error && content && (
-        <div className="mt-12 pt-6 border-t border-gray-800 text-gray-500 text-sm">
-          <p>📖 内容源自课程讲义、学术经典论文与标准深度学习参考资料。 Sourced from course lecture slides and academic references.</p>
-          <p className="mt-1">🟢 来自资料 · 🟡 AI补充 · ⚠️ AI生成答案</p>
-        </div>
-      )}
-    </div>
+    </>
   );
 }

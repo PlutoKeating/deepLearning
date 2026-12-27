@@ -1,0 +1,14 @@
+{
+  "name": "@study/thunder-reader",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.tsx",
+    "./style.css": "./style.css"
+  },
+  "peerDependencies": {
+    "react": "^19",
+    "react-router-dom": "^7"
+  }
+}
